@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>World Digital Clock</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header>
+    <h1>World Digital Clock</h1>
+    <p>Displays the current time in multiple time zones. Times update every second.</p>
+  </header>
+
+  <main>
+    <section class="controls">
+      <label for="preset-zones">Add a preset time zone:</label>
+      <select id="preset-zones">
+        <option value="UTC">UTC</option>
+        <option value="Asia/Kathmandu">Kathmandu (Asia/Kathmandu)</option>
+        <option value="Asia/Tokyo">Tokyo (Asia/Tokyo)</option>
+        <option value="Europe/London">London (Europe/London)</option>
+        <option value="America/New_York">New York (America/New_York)</option>
+        <option value="Europe/Paris">Paris (Europe/Paris)</option>
+        <option value="Australia/Sydney">Sydney (Australia/Sydney)</option>
+      </select>
+
+      <label for="custom-zone">Or enter a custom IANA time zone:</label>
+      <input id="custom-zone" placeholder="e.g. Asia/Kathmandu" />
+      <button id="add-zone">Add</button>
+    </section>
+
+    <section id="clocks" class="clocks" aria-live="polite">
+      <!-- Clocks will be inserted here -->
+    </section>
+  </main>
+
+  <template id="clock-template">
+    <article class="clock">
+      <div class="clock-header">
+        <h2 class="zone-name"></h2>
+        <button class="remove">×</button>
+      </div>
+      <div class="time" aria-label="current time">00:00:00</div>
+      <div class="date" aria-label="current date">—</div>
+    </article>
+  </template>
+
+  <script src="script.js" defer></script>
+</body>
+</html>
